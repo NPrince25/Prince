@@ -13,8 +13,14 @@ const messages = [
 
 const moments = [
   { no:"01", title:"Stay a little longer", tag:"ACCOMMODATION", image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=88", href:"/rooms", note:"Glamping · campsite · rooms" },
-  { no:"02", title:"Gather around the table", tag:"FOOD & DRINK", image:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=88", href:"/dining", note:"Homemade cuisine · local flavours" },
-  { no:"03", title:"Let the lake lead", tag:"ACTIVITIES", image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=88", href:"/experiences", note:"Water sports · outdoor adventures" }
+  { no:"02", title:"Gather around the table", tag:"FOOD & DRINK", image:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=88", href:"/dining", note:"Food · drinks · good company" },
+  { no:"03", title:"Let the lake lead", tag:"ACTIVITIES", image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=88", href:"/experiences", note:"Water · outdoors · discovery" }
+];
+
+const rituals = [
+  { number:"01", title:"Arrive slowly", text:"Leave room in the day to settle in, take in the view and decide what comes next." },
+  { number:"02", title:"Follow your appetite", text:"Make time for a shared meal, a favourite drink or a new flavour." },
+  { number:"03", title:"Take the long way", text:"Explore the water and the surrounding landscape at your own pace." }
 ];
 
 export default function Home() {
@@ -42,6 +48,7 @@ export default function Home() {
 
   return <main>
     <SiteHeader />
+    <div className="site-scroll-progress" aria-hidden="true" />
     <section className="cinema-hero" aria-label="Discover Umuko Lodge" onPointerMove={moveHero} onPointerLeave={() => setTilt({ x: 0, y: 0 })}>
       <div className="cinema-poster" />
       {videoEnabled && <div className="cinema-video" style={{ transform: `translate3d(${tilt.y * -2}px, ${tilt.x * -2}px, 0) scale(1.08)` }}>
@@ -74,6 +81,20 @@ export default function Home() {
     <section className="home-moments">
       <div className="moments-heading"><div><p className="eyebrow">THE UMUKO EXPERIENCE</p><h2>One place.<br/><em>Many ways to feel away.</em></h2></div><Link className="moments-all" href="/experiences">DISCOVER THE EXPERIENCE ↗</Link></div>
       <div className="moments-grid">{moments.map(item=><Link href={item.href} className="moment-card" key={item.no}><div className="moment-photo-wrap"><div className="moment-photo" style={{backgroundImage:`url("${item.image}")`}}/><span className="moment-arrow">↗</span></div><div className="moment-meta"><span>{item.no} / {item.tag}</span><span>{item.note}</span></div><h3>{item.title}</h3></Link>)}</div>
+    </section>
+
+    <section className="home-rituals">
+      <div className="rituals-visual">
+        <div className="rituals-image" role="img" aria-label="Quiet lake landscape at golden hour" />
+        <span className="rituals-image-caption">A MOMENT TO YOURSELF · RWANDA</span>
+      </div>
+      <div className="rituals-content">
+        <p className="eyebrow">A DIFFERENT KIND OF GETAWAY</p>
+        <h2>Let the day<br/>find its <em>own rhythm.</em></h2>
+        <p className="rituals-intro">No over-planning. No rush to be anywhere else. Just space to enjoy the little moments that make time away feel special.</p>
+        <div className="rituals-list">{rituals.map(item=><div className="ritual-row" key={item.number}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.text}</p></div><i>↗</i></div>)}</div>
+        <Link href="/experiences" className="rituals-link">FIND YOUR MOMENT <span>↗</span></Link>
+      </div>
     </section>
 
     <section className="home-reserve">

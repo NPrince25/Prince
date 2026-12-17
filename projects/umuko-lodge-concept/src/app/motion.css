@@ -1,0 +1,34 @@
+/* Umuko motion layer — lightweight CSS motion, no paid assets or runtime animation library */
+:root{--motion-ink:#293a30;--motion-gold:#b99a6d}
+.inner-hero{position:relative;isolation:isolate;overflow:hidden}
+.inner-hero:before{content:"";position:absolute;z-index:-1;width:min(62vw,760px);aspect-ratio:1;border:1px solid rgba(236,226,203,.15);border-radius:50%;right:-13%;top:-48%;box-shadow:0 0 0 42px rgba(236,226,203,.035),0 0 0 86px rgba(236,226,203,.025);animation:halo-turn 42s linear infinite}
+.inner-hero:after{content:"";position:absolute;z-index:-1;width:30vw;height:1px;right:0;bottom:22%;background:linear-gradient(90deg,transparent,rgba(220,199,160,.55),transparent);transform-origin:right;animation:line-breathe 5s ease-in-out infinite alternate}
+.inner-hero .eyebrow{animation:copy-arrive .9s .08s both}
+.inner-hero h1{animation:copy-arrive 1.05s .2s both}
+.inner-hero>p:last-child{animation:copy-arrive 1s .34s both}
+@keyframes halo-turn{to{transform:rotate(360deg)}}
+@keyframes line-breathe{from{opacity:.28;scale:.55 1}to{opacity:.9;scale:1 1}}
+@keyframes copy-arrive{from{opacity:0;translate:0 22px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.listing-card,.activity-photo-card,.dish-card,.moment-card,.service-row,.ritual-row,.about-links a{transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s,border-color .35s}
+.listing-card:hover,.activity-photo-card:hover,.dish-card:hover,.moment-card:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:0 24px 60px rgba(27,39,30,.14)}
+.listing-photo,.activity-photo,.moment-photo,.dish-photo,.meetings-image,.about-feature-image,.activities-lead-photo{background-size:cover;transition:transform 1s cubic-bezier(.2,.75,.25,1),filter .7s}
+.listing-card:hover .listing-photo,.activity-photo-card:hover .activity-photo,.moment-card:hover .moment-photo,.dish-card:hover .dish-photo{transform:scale(1.045);filter:saturate(1.08)}
+.service-row:hover{transform:translateX(7px)}
+.service-row:hover h2{color:#8a7656}
+.about-links a:hover{transform:translateY(-3px)}
+.activities-lead-photo,.meetings-image,.about-feature-image{position:relative;overflow:hidden}
+.activities-lead-photo:after,.meetings-image:after,.about-feature-image:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 42%,rgba(19,35,24,.12));opacity:.65;transition:opacity .6s}
+.activities-lead-photo:hover:after,.meetings-image:hover:after,.about-feature-image:hover:after{opacity:.2}
+.activity-card-copy h3,.service-row h2,.listing-card h3{transition:letter-spacing .4s,color .4s}
+.listing-card:hover h3,.activity-photo-card:hover h3{letter-spacing:.015em}
+.navigator-actions .solid-link,.solid-link,.cinema-cta{position:relative;overflow:hidden;isolation:isolate}
+.navigator-actions .solid-link:after,.solid-link:after,.cinema-cta:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.2) 48%,transparent 72%);translate:-120% 0;transition:translate .8s ease}
+.navigator-actions .solid-link:hover:after,.solid-link:hover:after,.cinema-cta:hover:after{translate:120% 0}
+@supports (animation-timeline:view()){
+  .listing-card,.activity-photo-card,.dish-card,.moment-card,.service-row,.ritual-row,.about-links a,.location-map,.meetings-image,.about-feature-image,.activities-lead-photo{animation:scroll-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 78%}
+  @keyframes scroll-reveal{from{opacity:.2;translate:0 38px;filter:blur(3px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+  .listing-photo,.activity-photo,.moment-photo{animation:photo-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @keyframes photo-drift{from{background-position:50% 58%}to{background-position:50% 42%}}
+}
+@media(max-width:820px){.inner-hero:before{width:95vw;right:-42%;top:-32%}.inner-hero:after{width:48vw}.listing-card:hover,.activity-photo-card:hover,.dish-card:hover,.moment-card:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.inner-hero:before,.inner-hero:after,.inner-hero .eyebrow,.inner-hero h1,.inner-hero>p:last-child{animation:none!important}.listing-card,.activity-photo-card,.dish-card,.moment-card,.service-row,.ritual-row,.about-links a,.listing-photo,.activity-photo,.moment-photo,.dish-photo,.meetings-image,.about-feature-image,.activities-lead-photo,.solid-link:after,.cinema-cta:after{animation:none!important;transition:none!important;transform:none!important;filter:none!important}}

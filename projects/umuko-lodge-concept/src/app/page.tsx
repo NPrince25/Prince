@@ -64,7 +64,7 @@ export default function Home() {
           <p className="eyebrow">A NOTE IS A GOOD PLACE TO START</p>
           <p className="body-copy">Explore the enquiry experience and share what a future stay might look like. This is a design demonstration, not a live booking channel.</p>
           <Link className="solid-link" href="/contact">OPEN THE ENQUIRY FORM ↗</Link>
-        </div> </form>
+        </div>
       </section>
 
       <SiteFooter />

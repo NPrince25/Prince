@@ -43,6 +43,11 @@ npm run build
 - Tailwind CSS 4
 - Responsive CSS, semantic forms and reduced-motion support
 
+## Homepage media and credits
+- The hero includes a publicly embedded visitor video about Umuko Lodge by Kamu TV, credited in the hero. It is third-party visitor footage, not an official lodge production.
+- The homepage and other page imagery still contain stock-photo placeholders; replace them with owner-authorized property photography/video before any official launch.
+- Embedded YouTube video playback depends on the creator allowing embeds and the visitor's browser/network permitting autoplay. A still-image fallback remains in place.
+
 ## Preview
 Vercel project root: `projects/umuko-lodge-concept`. Deploy the feature branch as a preview only. No production domain or deployment is configured.
 

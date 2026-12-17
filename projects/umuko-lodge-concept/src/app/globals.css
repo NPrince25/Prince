@@ -164,8 +164,8 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .moment-card:nth-child(3),.dish-card:nth-child(3),.activity-photo-card:nth-child(3){animation-range:entry 14% cover 38%}
 .home-reserve{position:relative;overflow:hidden}
 .home-reserve:before{content:"";position:absolute;width:38vw;height:38vw;right:-8vw;top:-14vw;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 4vw rgba(255,255,255,.025),0 0 0 8vw rgba(255,255,255,.02);animation:slow-orbit 34s linear infinite;pointer-events:none}
-@keyframes hero-parallax{to{transform:translate3d(0,10vh,0) scale(1.18)}}
-@keyframes hero-copy-rise{to{transform:translate3d(0,-12vh,0);opacity:.15}}
+@keyframes hero-parallax{to{translate:0 10vh;scale:1.18}}
+@keyframes hero-copy-rise{to{translate:0 -12vh;opacity:.15}}
 @keyframes hero-shade{to{opacity:.45}}
 @keyframes reveal-up{from{opacity:0;transform:translate3d(0,52px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
 @keyframes slow-orbit{to{transform:rotate(360deg)}}

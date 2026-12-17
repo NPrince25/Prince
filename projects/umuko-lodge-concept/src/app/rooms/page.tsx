@@ -1,19 +1,10 @@
 import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
 
-const rooms = [
-  { no: "01", name: "The Garden Room", detail: "A calm, light-filled retreat imagined around natural textures and a slower start to the day.", image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85" },
-  { no: "02", name: "The View Suite", detail: "A generous hideaway with room to pause, read, reconnect and simply take in the moment.", image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85" },
-  { no: "03", name: "The Courtyard Stay", detail: "An intimate concept for guests who find comfort in thoughtful details and quiet corners.", image: "https://images.unsplash.com/photo-1615874694520-474822394e73?auto=format&fit=crop&w=1400&q=85" },
+const stays = [
+ {no:"01",name:"Glamping",detail:"Furnished cabin-tent accommodation for up to four guests, with electricity, private sanitary facilities and a private terrace. No Wi-Fi or television.",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85",facts:["Up to 4 guests","Private terrace","Private sanitary facilities"]},
+ {no:"02",name:"Campsite",detail:"A closer-to-nature option. The published lodge information lists no electricity, Wi-Fi, television or private sanitary facilities for this option.",image:"https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=85",facts:["Outdoor stay","Bring your essentials","Facilities differ from rooms"]},
+ {no:"03",name:"Single or double room",detail:"The lodge describes its standard rooms with Wi-Fi, television, mini bar and snacks, private terrace, electricity, private sanitary facilities and room service.",image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85",facts:["Wi-Fi & television","Mini bar and snacks","Room service listed"]}
 ];
-
-export default function RoomsPage() {
-  return <InnerPage eyebrow="THE ART OF REST" title={<>A little space<br/><em>to be.</em></>} intro="A conceptual collection of restful spaces, shaped around comfort, calm and the pleasure of slowing down.">
-    <section className="inner-content">
-      <div className="content-intro"><p className="eyebrow">A PLACE TO LAND</p><h2>Come as you are.<br/><em>Unwind as you wish.</em></h2></div>
-      <div className="listing-grid">{rooms.map(room => <article className="listing-card" key={room.no}><div className="listing-photo" style={{backgroundImage:`url("${room.image}")`}}/><p className="eyebrow">{room.no} / CONCEPT ROOM</p><h3>{room.name}</h3><p>{room.detail}</p></article>)}</div>
-      <p className="disclaimer">Room names and descriptions are creative placeholders, not confirmed accommodation categories or facilities.</p>
-      <Link className="solid-link" href="/contact">ASK ABOUT A STAY ↗</Link>
-    </section>
-  </InnerPage>;
-}
+export default function RoomsPage(){return <InnerPage eyebrow="STAY YOUR WAY" title={<>Find your<br/><em>place by the lake.</em></>} intro="From a furnished glamping tent to a campsite or a comfortable room, explore the accommodation options published by Umuko Lodge.">
+<section className="inner-content"><div className="content-intro"><p className="eyebrow">THREE WAYS TO STAY</p><h2>Choose the stay<br/><em>that feels like you.</em></h2></div><div className="listing-grid">{stays.map(s=><article className="listing-card" key={s.no}><div className="listing-photo" style={{backgroundImage:`url("${s.image}")`}}/><p className="eyebrow">{s.no} / ACCOMMODATION</p><h3>{s.name}</h3><p>{s.detail}</p><ul className="room-facts">{s.facts.map(f=><li key={f}>{f}</li>)}</ul></article>)}</div><p className="disclaimer">Rates, availability, occupancy rules and included services can change. Confirm your exact room and quote directly with the lodge before payment.</p><Link className="solid-link" href="/reserve">CHECK DATES & REQUEST A QUOTE ↗</Link></section></InnerPage>}

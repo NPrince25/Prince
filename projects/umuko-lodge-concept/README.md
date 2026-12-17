@@ -59,3 +59,13 @@ Vercel project root: `projects/umuko-lodge-concept`. Deploy the feature branch a
 5. Configure production metadata, domain, legal notices and final accessibility/performance checks.
 
 No live booking, payment, email delivery, authentication, customer database or personal-data collection is implemented.
+
+
+## Latest premium redesign pass
+- Homepage: scroll-linked hero depth, pointer parallax, slide storytelling, and view-timeline reveals for content cards.
+- Booking: separate Stay and Dining enquiry paths; stay type cards with room/campsite photography, check-in/out, guest count; dining date/time and guest details.
+- Dining: visual sample menu with bread/bites, starters, soups, mains and desserts; drinks list for wine, champagne, whisky, spirits and refreshments.
+- Activities: photo-led lake and outdoor gallery; motorbike outing is shown as an enquiry-only idea, not a confirmed lodge offering.
+- FAQ and Contact links moved to the footer.
+- All forms remain non-functional concept previews; no booking data is sent or stored. Menu text and images are illustrative, and prices/availability are not represented as confirmed.
+- A dedicated generated hero film is not yet available. Current hero embeds third-party visitor footage credited to Kamu TV. Higgsfield quote for an original 8-second 720p 16:9 hero clip is 56 credits; workspace balance is 10 credits, so no generation was submitted.

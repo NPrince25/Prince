@@ -1,76 +1,50 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { HeroDepth } from "@/components/HeroDepth";
 
-const experiences = [
-  { number: "01", title: "Stay a little longer", type: "THE ROOMS", href: "/rooms", image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=85", copy: "Spaces shaped for deep rest, slow mornings and the luxury of doing nothing." },
-  { number: "02", title: "Gather around the table", type: "FOOD & DRINK", href: "/dining", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85", copy: "A considered take on local flavours, seasonal ingredients and shared moments." },
-  { number: "03", title: "Find your own rhythm", type: "EXPERIENCES", href: "/experiences", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85", copy: "Step outside, breathe deeply and let the landscape set the pace." }
+const scenes = [
+  { label: "THE STAY", title: <>Stay close<br/><em>to what matters.</em></>, copy: "A thoughtful escape, shaped around your own pace.", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90" },
+  { label: "THE TABLE", title: <>Savour every<br/><em>little moment.</em></>, copy: "Good food, warm company and time well spent.", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=90" },
+  { label: "THE EXPERIENCE", title: <>Find your own<br/><em>kind of stillness.</em></>, copy: "Discover the moments that make a stay memorable.", image: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=2200&q=90" }
+];
+
+const moments = [
+  { no:"01", title:"Rest well", tag:"STAY", image:"https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85", href:"/rooms" },
+  { no:"02", title:"Taste the moment", tag:"DINE", image:"https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85", href:"/dining" },
+  { no:"03", title:"Get out there", tag:"EXPLORE", image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85", href:"/experiences" }
 ];
 
 export default function Home() {
-  return (
-    <main>
-      <SiteHeader />
-
-      <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-shade" />
-        <HeroDepth />
-        <div className="hero-content">
-          <p className="eyebrow light">A PLACE TO PAUSE · RWANDA</p>
-          <span className="hero-kicker">THE ART OF ESCAPE — 2027 EDITION</span>
-          <h1>Find your<br /><em>stillness.</em></h1>
-          <p className="hero-copy">A slower kind of escape.<br />A little closer to what matters.</p>
-          <Link className="round-link" href="/rooms" aria-label="Explore the rooms">↓</Link>
-        </div>
-        <div className="hero-caption"><span>01 / 04</span><span>THE ART OF SLOW LIVING</span><span>A SENSE OF PLACE · A DESIGN STUDY</span></div>
-      </section>
-
-      <section className="intro section-pad" id="story">
-        <p className="eyebrow">WELCOME TO A DIFFERENT PACE</p>
-        <div className="intro-grid">
-          <h2>Some places<br />stay <em>with you.</em></h2>
-          <div className="intro-text"><p className="lead">Away from the rush. Close to the feeling.</p><p>Imagine unhurried mornings, thoughtful details and the kind of welcome that makes a place feel familiar. This is a celebration of hospitality rooted in the warmth and quiet beauty of Rwanda.</p><Link className="text-link" href="/experiences">DISCOVER THE FEELING <span>↗</span></Link></div>
-        </div>
-      </section>
-
-      <section className="feature" id="stay">
-        <div className="feature-photo" role="img" aria-label="Sunlit, peaceful lodge interior" />
-        <div className="feature-panel">
-          <p className="eyebrow">01 — THE ART OF REST</p>
-          <h2>Room to<br /><em>reconnect.</em></h2>
-          <p>Natural textures. Quiet corners. Space to breathe. Explore a stay designed around the simple pleasure of feeling at ease.</p>
-          <Link className="text-link" href="/rooms">EXPLORE THE STAY <span>↗</span></Link>
-        </div>
-      </section>
-
-      <section className="experiences section-pad" id="experiences">
-        <div className="section-heading"><div><p className="eyebrow">THE LITTLE THINGS, THOUGHTFULLY DONE</p><h2>Make time for <em>living.</em></h2></div><p className="heading-aside">Three ways to slow down.<br />A thousand ways to remember.</p></div>
-        <div className="experience-grid">
-          {experiences.map((item) => <Link className="experience-card" href={item.href} key={item.number}>
-            <div className="card-image" style={{ backgroundImage: `url("${item.image}")` }}><span>{item.number}</span></div>
-            <p className="eyebrow">{item.type}</p><h3>{item.title}</h3><p className="card-copy">{item.copy}</p>
-          </Link>)}
-        </div>
-      </section>
-
-      <section className="quote-band" id="table">
-        <div className="quote-image" />
-        <div className="quote-content"><p className="eyebrow light">A MOMENT AT THE TABLE</p><blockquote>“The best memories are made when we make time for each other.”</blockquote><Link className="text-link light-link" href="/dining">SAVOUR THE MOMENT <span>↗</span></Link></div>
-      </section>
-
-      <section className="enquiry section-pad" id="enquire">
-        <div><p className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Let’s make<br /><em>room for you.</em></h2><p className="enquiry-copy">Have a question or imagining a future stay? Send a note and start the conversation.</p></div>
-        <div className="home-enquiry-action">
-          <p className="eyebrow">A NOTE IS A GOOD PLACE TO START</p>
-          <p className="body-copy">Explore the enquiry experience and share what a future stay might look like. This is a design demonstration, not a live booking channel.</p>
-          <Link className="solid-link" href="/contact">OPEN THE ENQUIRY FORM ↗</Link>
-        </div>
-      </section>
-
-      <SiteFooter />
-    </main>
-  );
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % scenes.length), 6500);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <main>
+    <SiteHeader />
+    <section className="film-hero" aria-label="Umuko Lodge visual story">
+      {scenes.map((scene,index)=><div key={scene.label} className={`film-scene ${active===index?"is-active":""}`} style={{backgroundImage:`url("${scene.image}")`}} aria-hidden={active!==index}/>)}
+      <div className="film-shade"/>
+      <div className="film-copy" key={active}>
+        <p className="eyebrow light">{scenes[active].label} · RWANDA</p>
+        <h1>{scenes[active].title}</h1>
+        <p>{scenes[active].copy}</p>
+        <Link href="/reserve" className="film-cta">PLAN YOUR VISIT <span>↗</span></Link>
+      </div>
+      <div className="film-controls"><div className="film-counter">0{active+1}<i>/</i>0{scenes.length}</div><div className="film-progress">{scenes.map((scene,index)=><button key={scene.label} type="button" aria-label={`Show ${scene.label.toLowerCase()} slide`} aria-pressed={active===index} onClick={()=>setActive(index)}><span style={{transform:active===index?"scaleX(1)":"scaleX(0)"}}/></button>)}</div><span className="film-side-note">A PLACE TO PAUSE · A MOMENT TO REMEMBER</span></div>
+      <span className="film-scroll">SCROLL TO DISCOVER ↓</span>
+    </section>
+    <section className="home-moments">
+      <div className="moments-heading"><div><p className="eyebrow">A STAY THAT STAYS WITH YOU</p><h2>Make the most<br/>of <em>every moment.</em></h2></div><Link className="moments-all" href="/experiences">DISCOVER THE EXPERIENCE ↗</Link></div>
+      <div className="moments-grid">{moments.map(item=><Link href={item.href} className="moment-card" key={item.no}><div className="moment-photo" style={{backgroundImage:`url("${item.image}")`}}/><div className="moment-meta"><span>{item.no} / {item.tag}</span><span>↗</span></div><h3>{item.title}</h3></Link>)}</div>
+    </section>
+    <section className="home-reserve">
+      <div><p className="eyebrow light">YOUR TIME, YOUR WAY</p><h2>Some moments<br/>deserve <em>more time.</em></h2></div>
+      <div><p>Planning a stay, a meal or a special occasion? Start with your dates and the details that matter to you.</p><Link className="film-cta" href="/reserve">EXPLORE RESERVATIONS <span>↗</span></Link></div>
+    </section>
+    <SiteFooter />
+  </main>;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -24,7 +25,7 @@ export default function Home() {
           <p className="eyebrow light">A PLACE TO PAUSE · RWANDA</p>
           <h1>Find your<br /><em>stillness.</em></h1>
           <p className="hero-copy">A slower kind of escape.<br />A little closer to what matters.</p>
-          <a className="round-link" href="/rooms" aria-label="Explore the rooms">↓</a>
+          <Link className="round-link" href="/rooms" aria-label="Explore the rooms">↓</Link>
         </div>
         <div className="hero-caption"><span>01 / 04</span><span>THE ART OF SLOW LIVING</span><span>EST. IN THE LAND OF A THOUSAND HILLS</span></div>
       </section>
@@ -33,7 +34,7 @@ export default function Home() {
         <p className="eyebrow">WELCOME TO A DIFFERENT PACE</p>
         <div className="intro-grid">
           <h2>Some places<br />stay <em>with you.</em></h2>
-          <div className="intro-text"><p className="lead">Away from the rush. Close to the feeling.</p><p>Imagine unhurried mornings, thoughtful details and the kind of welcome that makes a place feel familiar. This is a celebration of hospitality rooted in the warmth and quiet beauty of Rwanda.</p><a className="text-link" href="/experiences">DISCOVER THE FEELING <span>↗</span></a></div>
+          <div className="intro-text"><p className="lead">Away from the rush. Close to the feeling.</p><p>Imagine unhurried mornings, thoughtful details and the kind of welcome that makes a place feel familiar. This is a celebration of hospitality rooted in the warmth and quiet beauty of Rwanda.</p><Link className="text-link" href="/experiences">DISCOVER THE FEELING <span>↗</span></Link></div>
         </div>
       </section>
 
@@ -43,7 +44,7 @@ export default function Home() {
           <p className="eyebrow">01 — THE ART OF REST</p>
           <h2>Room to<br /><em>reconnect.</em></h2>
           <p>Natural textures. Quiet corners. Space to breathe. Explore a stay designed around the simple pleasure of feeling at ease.</p>
-          <a className="text-link" href="/rooms">EXPLORE THE STAY <span>↗</span></a>
+          <Link className="text-link" href="/rooms">EXPLORE THE STAY <span>↗</span></Link>
         </div>
       </section>
 
@@ -59,7 +60,7 @@ export default function Home() {
 
       <section className="quote-band" id="table">
         <div className="quote-image" />
-        <div className="quote-content"><p className="eyebrow light">A MOMENT AT THE TABLE</p><blockquote>“The best memories are made when we make time for each other.”</blockquote><a className="text-link light-link" href="/dining">SAVOUR THE MOMENT <span>↗</span></a></div>
+        <div className="quote-content"><p className="eyebrow light">A MOMENT AT THE TABLE</p><blockquote>“The best memories are made when we make time for each other.”</blockquote><Link className="text-link light-link" href="/dining">SAVOUR THE MOMENT <span>↗</span></Link></div>
       </section>
 
       <section className="enquiry section-pad" id="enquire">

@@ -309,3 +309,29 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .film-credit:hover{color:#d7c39e}
 @media(max-width:620px){.site-scroll-progress{height:2px}.cinema-actions{gap:18px}.cinema-copy h1{text-wrap:pretty}}
 @media(prefers-reduced-motion:reduce){.site-scroll-progress{display:none}.cinema-video{animation:none!important;opacity:1}}
+
+
+/* Editorial interlude: a quieter, more immersive homepage rhythm */
+.home-rituals{display:grid;grid-template-columns:1fr 1fr;min-height:820px;background:#e9e8df;overflow:hidden}
+.rituals-visual{position:relative;min-height:720px;overflow:hidden;background:#28382f}
+.rituals-image{position:absolute;inset:-4%;background:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=90') center/cover;transform:scale(1.04);animation:rituals-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+@keyframes rituals-drift{to{transform:scale(1.16) translateY(-2%)}}
+.rituals-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,29,21,.48),transparent 45%)}
+.rituals-image-caption{position:absolute;z-index:1;left:9%;bottom:8%;font-size:8px;letter-spacing:.2em;color:#f4f0e6}
+.rituals-content{align-self:center;padding:100px clamp(38px,8vw,125px);max-width:780px}
+.rituals-content>h2{font:400 clamp(48px,5.6vw,76px)/.98 'Playfair Display',serif;letter-spacing:-.055em;color:#293a30;margin:18px 0 24px}
+.rituals-content>h2 em{color:#8a927e}
+.rituals-intro{max-width:440px;font-size:12px;line-height:2;color:#70786d;margin:0 0 34px}
+.rituals-list{border-top:1px solid rgba(41,58,48,.2)}
+.ritual-row{display:grid;grid-template-columns:34px 1fr 18px;gap:15px;padding:20px 0;border-bottom:1px solid rgba(41,58,48,.2);align-items:start}
+.ritual-row>span{font-size:8px;letter-spacing:.12em;color:#9b825b;padding-top:6px}
+.ritual-row h3{font:23px 'Playfair Display',serif;font-weight:400;color:#2b3b31;margin:0 0 6px}
+.ritual-row p{font-size:10px;line-height:1.8;color:#7c8176;margin:0;max-width:370px}
+.ritual-row i{font-style:normal;color:#8d957f;transition:transform .25s}
+.ritual-row:hover i{transform:translate(3px,-3px)}
+.rituals-link{display:inline-flex;gap:34px;align-items:center;margin-top:30px;padding:16px 0;border-bottom:1px solid #9a8a6b;font-size:8px;font-weight:700;letter-spacing:.17em;color:#344337}
+.rituals-link span{font-size:16px;transition:transform .25s}
+.rituals-link:hover span{transform:translate(4px,-4px)}
+@media(max-width:900px){.home-rituals{grid-template-columns:1fr}.rituals-visual{min-height:560px}.rituals-content{padding:85px 9%;max-width:none}}
+@media(max-width:620px){.rituals-visual{min-height:390px}.rituals-content{padding:65px 7%}.ritual-row{grid-template-columns:26px 1fr 16px}.ritual-row h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.rituals-image{animation:none!important;transform:none}}

@@ -22,7 +22,7 @@ export default function ContactPage() {
           <label>Departure date<input type="date" name="departure" /></label>
         </div>
         <label>Number of guests<select name="guests" defaultValue="2"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5+">5+ guests</option></select></label>
-        <label>I'm interested in<select name="interest" defaultValue="A relaxing stay"><option>A relaxing stay</option><option>Dining</option><option>Experiences</option><option>A special occasion</option><option>Something else</option></select></label>
+        <label>I&apos;m interested in<select name="interest" defaultValue="A relaxing stay"><option>A relaxing stay</option><option>Dining</option><option>Experiences</option><option>A special occasion</option><option>Something else</option></select></label>
         <label>Your message<textarea required rows={4} name="message" placeholder="Tell us a little more..." /></label>
         <button className="submit-button" type="submit">{submitted ? "DEMO COMPLETE — NOTHING SENT" : "PREVIEW ENQUIRY"} <span>↗</span></button>
         <p className="form-note" role="status" aria-live="polite">{submitted ? "Thank you. This is a visual demo only; your information was not sent or stored." : "Demo only · No information is sent or stored."}</p>

@@ -37,3 +37,10 @@
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .contact-form textarea:focus{border-color:var(--olive)}
 @media(max-width:560px){.form-row{grid-template-columns:1fr;gap:23px}.home-enquiry-action{width:100%}}
+
+.not-found{min-height:100vh;padding:12vh 10%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:var(--cream)}
+.not-found h1{font:400 clamp(58px,8vw,96px)/1 'Playfair Display',serif;letter-spacing:-.04em;margin:0}
+.not-found h1 em{color:#929b84;font-weight:400}
+.not-found>p:not(.eyebrow){max-width:430px;color:#737a70;font-size:13px;line-height:1.9;margin:24px 0}
+.experience-card{display:block}
+.experience-card:focus-visible{outline-offset:7px}

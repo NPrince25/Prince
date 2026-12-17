@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
 
 const rooms = [
@@ -12,7 +13,7 @@ export default function RoomsPage() {
       <div className="content-intro"><p className="eyebrow">A PLACE TO LAND</p><h2>Come as you are.<br/><em>Unwind as you wish.</em></h2></div>
       <div className="listing-grid">{rooms.map(room => <article className="listing-card" key={room.no}><div className="listing-photo" style={{backgroundImage:`url("${room.image}")`}}/><p className="eyebrow">{room.no} / CONCEPT ROOM</p><h3>{room.name}</h3><p>{room.detail}</p></article>)}</div>
       <p className="disclaimer">Room names and descriptions are creative placeholders, not confirmed accommodation categories or facilities.</p>
-      <a className="solid-link" href="/contact">ASK ABOUT A STAY ↗</a>
+      <Link className="solid-link" href="/contact">ASK ABOUT A STAY ↗</Link>
     </section>
   </InnerPage>;
 }

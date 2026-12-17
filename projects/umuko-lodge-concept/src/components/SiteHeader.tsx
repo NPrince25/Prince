@@ -7,8 +7,9 @@ import Link from "next/link";
 const links = [
   ["Stay", "/rooms"],
   ["Dining", "/dining"],
-  ["Experiences", "/experiences"],
+  ["Activities", "/experiences"],
   ["Gallery", "/gallery"],
+  ["FAQ", "/faq"],
   ["Contact", "/contact"],
   ["Reserve", "/reserve"],
 ];

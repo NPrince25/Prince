@@ -7,7 +7,13 @@ export function SiteFooter() {
         <span className="brand-mark">U.</span>
         <span>UMUKO <i>LODGE</i></span>
       </Link>
-      <p>A quieter kind of escape.</p>\n      <nav className="footer-quick-links" aria-label="Information"><Link href="/faq">FAQ</Link><Link href="/contact">CONTACT</Link><Link href="/gallery">GALLERY</Link><Link href="/reserve">BOOK YOUR VISIT ↗</Link></nav>
+      <p>A quieter kind of escape.</p>
+      <nav className="footer-quick-links" aria-label="Information">
+        <Link href="/faq">FAQ</Link>
+        <Link href="/contact">CONTACT</Link>
+        <Link href="/gallery">GALLERY</Link>
+        <Link href="/reserve">BOOK YOUR VISIT ↗</Link>
+      </nav>
       <div className="footer-bottom">
         <span>© 2026 UMUKO LODGE CONCEPT</span>
         <span>INDEPENDENT, UNOFFICIAL DESIGN STUDY</span>

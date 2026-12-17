@@ -9,9 +9,7 @@ const links = [
   ["Dining", "/dining"],
   ["Activities", "/experiences"],
   ["Gallery", "/gallery"],
-  ["FAQ", "/faq"],
-  ["Contact", "/contact"],
-  ["Reserve", "/reserve"],
+  ["Book", "/reserve"],
 ];
 
 export function SiteHeader() {
@@ -48,7 +46,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link className="header-cta" href="/reserve">RESERVE <span>↗</span></Link>
+        <Link className="header-cta" href="/reserve">BOOK <span>↗</span></Link>
       </header>
     </>
   );

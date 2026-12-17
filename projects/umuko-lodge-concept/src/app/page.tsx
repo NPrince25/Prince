@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -12,8 +9,6 @@ const experiences = [
 ];
 
 export default function Home() {
-  const [requestSent, setRequestSent] = useState(false);
-
   return (
     <main>
       <SiteHeader />
@@ -27,7 +22,7 @@ export default function Home() {
           <p className="hero-copy">A slower kind of escape.<br />A little closer to what matters.</p>
           <Link className="round-link" href="/rooms" aria-label="Explore the rooms">↓</Link>
         </div>
-        <div className="hero-caption"><span>01 / 04</span><span>THE ART OF SLOW LIVING</span><span>EST. IN THE LAND OF A THOUSAND HILLS</span></div>
+        <div className="hero-caption"><span>01 / 04</span><span>THE ART OF SLOW LIVING</span><span>A SENSE OF PLACE · A DESIGN STUDY</span></div>
       </section>
 
       <section className="intro section-pad" id="story">
@@ -65,13 +60,11 @@ export default function Home() {
 
       <section className="enquiry section-pad" id="enquire">
         <div><p className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Let’s make<br /><em>room for you.</em></h2><p className="enquiry-copy">Have a question or imagining a future stay? Send a note and start the conversation.</p></div>
-        <form className="enquiry-form" onSubmit={(event) => { event.preventDefault(); setRequestSent(true); }}>
-          <label>Your name<input required name="name" placeholder="How should we address you?" /></label>
-          <label>Email address<input required type="email" name="email" placeholder="you@example.com" /></label>
-          <label>What are you dreaming of?<select name="interest" defaultValue="A relaxing stay"><option>A relaxing stay</option><option>Dining experience</option><option>A special occasion</option><option>Something else</option></select></label>
-          <button className="submit-button" type="submit">{requestSent ? "THANK YOU — DEMO RECEIVED" : "SEND AN ENQUIRY"} <span>↗</span></button>
-          <p className="form-note">Concept demonstration only. This form does not send or store personal information.</p>
-        </form>
+        <div className="home-enquiry-action">
+          <p className="eyebrow">A NOTE IS A GOOD PLACE TO START</p>
+          <p className="body-copy">Explore the enquiry experience and share what a future stay might look like. This is a design demonstration, not a live booking channel.</p>
+          <Link className="solid-link" href="/contact">OPEN THE ENQUIRY FORM ↗</Link>
+        </div> </form>
       </section>
 
       <SiteFooter />

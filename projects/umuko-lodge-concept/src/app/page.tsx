@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const experiences = [
   { number: "01", title: "Stay a little longer", type: "THE ROOMS", image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=85", copy: "Spaces shaped for deep rest, slow mornings and the luxury of doing nothing." },
@@ -9,23 +11,11 @@ const experiences = [
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
 
   return (
     <main>
-      <div className="concept-note">INDEPENDENT DESIGN CONCEPT · NOT THE OFFICIAL LODGE WEBSITE</div>
-      <header className="site-header">
-        <a className="brand" href="#" aria-label="Umuko Lodge home"><span className="brand-mark">U.</span><span>UMUKO <i>LODGE</i></span></a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? "CLOSE −" : "MENU +"}</button>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
-          <a href="#stay" onClick={() => setMenuOpen(false)}>STAY</a>
-          <a href="#table" onClick={() => setMenuOpen(false)}>THE TABLE</a>
-          <a href="#experiences" onClick={() => setMenuOpen(false)}>EXPERIENCES</a>
-          <a href="#story" onClick={() => setMenuOpen(false)}>OUR STORY</a>
-        </nav>
-        <a className="header-cta" href="#enquire">MAKE AN ENQUIRY <span>↗</span></a>
-      </header>
+      <SiteHeader />
 
       <section className="hero">
         <div className="hero-image" />
@@ -34,7 +24,7 @@ export default function Home() {
           <p className="eyebrow light">A PLACE TO PAUSE · RWANDA</p>
           <h1>Find your<br /><em>stillness.</em></h1>
           <p className="hero-copy">A slower kind of escape.<br />A little closer to what matters.</p>
-          <a className="round-link" href="#stay" aria-label="Explore the lodge">↓</a>
+          <a className="round-link" href="/rooms" aria-label="Explore the rooms">↓</a>
         </div>
         <div className="hero-caption"><span>01 / 04</span><span>THE ART OF SLOW LIVING</span><span>EST. IN THE LAND OF A THOUSAND HILLS</span></div>
       </section>
@@ -43,7 +33,7 @@ export default function Home() {
         <p className="eyebrow">WELCOME TO A DIFFERENT PACE</p>
         <div className="intro-grid">
           <h2>Some places<br />stay <em>with you.</em></h2>
-          <div className="intro-text"><p className="lead">Away from the rush. Close to the feeling.</p><p>Imagine unhurried mornings, thoughtful details and the kind of welcome that makes a place feel familiar. This is a celebration of hospitality rooted in the warmth and quiet beauty of Rwanda.</p><a className="text-link" href="#experiences">DISCOVER THE FEELING <span>↗</span></a></div>
+          <div className="intro-text"><p className="lead">Away from the rush. Close to the feeling.</p><p>Imagine unhurried mornings, thoughtful details and the kind of welcome that makes a place feel familiar. This is a celebration of hospitality rooted in the warmth and quiet beauty of Rwanda.</p><a className="text-link" href="/experiences">DISCOVER THE FEELING <span>↗</span></a></div>
         </div>
       </section>
 
@@ -53,7 +43,7 @@ export default function Home() {
           <p className="eyebrow">01 — THE ART OF REST</p>
           <h2>Room to<br /><em>reconnect.</em></h2>
           <p>Natural textures. Quiet corners. Space to breathe. Explore a stay designed around the simple pleasure of feeling at ease.</p>
-          <a className="text-link" href="#enquire">EXPLORE THE STAY <span>↗</span></a>
+          <a className="text-link" href="/rooms">EXPLORE THE STAY <span>↗</span></a>
         </div>
       </section>
 
@@ -69,7 +59,7 @@ export default function Home() {
 
       <section className="quote-band" id="table">
         <div className="quote-image" />
-        <div className="quote-content"><p className="eyebrow light">A MOMENT AT THE TABLE</p><blockquote>“The best memories are made when we make time for each other.”</blockquote><a className="text-link light-link" href="#enquire">SAVOUR THE MOMENT <span>↗</span></a></div>
+        <div className="quote-content"><p className="eyebrow light">A MOMENT AT THE TABLE</p><blockquote>“The best memories are made when we make time for each other.”</blockquote><a className="text-link light-link" href="/dining">SAVOUR THE MOMENT <span>↗</span></a></div>
       </section>
 
       <section className="enquiry section-pad" id="enquire">
@@ -83,11 +73,7 @@ export default function Home() {
         </form>
       </section>
 
-      <footer className="footer">
-        <a className="brand footer-brand" href="#"><span className="brand-mark">U.</span><span>UMUKO <i>LODGE</i></span></a>
-        <p>A quieter kind of escape.</p>
-        <div className="footer-bottom"><span>© 2026 UMUKO LODGE CONCEPT</span><span>INDEPENDENT, UNOFFICIAL DESIGN STUDY</span><a href="#">BACK TO TOP ↑</a></div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

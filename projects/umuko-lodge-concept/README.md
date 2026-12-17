@@ -33,6 +33,15 @@ npm run build
 - Tailwind CSS 4
 - Responsive CSS with reduced-motion support
 
+## Preview deployment
+The recommended hosting path is Vercel:
+1. Connect the GitHub repository `NPrince25/Prince` to Vercel.
+2. Set the project root directory to `projects/umuko-lodge-concept`.
+3. Use the Next.js framework preset.
+4. Deploy the feature branch as a preview first; do not use production until the owner approves the site and assets.
+
+The current concept has no required environment variables because no external database, booking, email or authentication service is connected. Add secrets only through the hosting provider's environment-variable settings, never commit them to Git.
+
 ## Before any real launch
 1. Obtain written authorization from the business owner and confirm the correct brand identity.
 2. Replace all stock imagery with original or commercially licensed assets.

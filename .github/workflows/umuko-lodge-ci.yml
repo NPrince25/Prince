@@ -1,0 +1,30 @@
+name: Umuko Lodge concept CI
+
+on:
+  push:
+    branches: [feature/umuko-lodge-concept]
+    paths:
+      - "projects/umuko-lodge-concept/**"
+      - ".github/workflows/umuko-lodge-ci.yml"
+  pull_request:
+    paths:
+      - "projects/umuko-lodge-concept/**"
+      - ".github/workflows/umuko-lodge-ci.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/umuko-lodge-concept
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/umuko-lodge-concept/package.json
+      - run: npm install
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

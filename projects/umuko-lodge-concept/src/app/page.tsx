@@ -3,9 +3,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const experiences = [
-  { number: "01", title: "Stay a little longer", type: "THE ROOMS", image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=85", copy: "Spaces shaped for deep rest, slow mornings and the luxury of doing nothing." },
-  { number: "02", title: "Gather around the table", type: "FOOD & DRINK", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85", copy: "A considered take on local flavours, seasonal ingredients and shared moments." },
-  { number: "03", title: "Find your own rhythm", type: "EXPERIENCES", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85", copy: "Step outside, breathe deeply and let the landscape set the pace." }
+  { number: "01", title: "Stay a little longer", type: "THE ROOMS", href: "/rooms", image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=85", copy: "Spaces shaped for deep rest, slow mornings and the luxury of doing nothing." },
+  { number: "02", title: "Gather around the table", type: "FOOD & DRINK", href: "/dining", image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85", copy: "A considered take on local flavours, seasonal ingredients and shared moments." },
+  { number: "03", title: "Find your own rhythm", type: "EXPERIENCES", href: "/experiences", image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85", copy: "Step outside, breathe deeply and let the landscape set the pace." }
 ];
 
 export default function Home() {
@@ -46,10 +46,10 @@ export default function Home() {
       <section className="experiences section-pad" id="experiences">
         <div className="section-heading"><div><p className="eyebrow">THE LITTLE THINGS, THOUGHTFULLY DONE</p><h2>Make time for <em>living.</em></h2></div><p className="heading-aside">Three ways to slow down.<br />A thousand ways to remember.</p></div>
         <div className="experience-grid">
-          {experiences.map((item) => <article className="experience-card" key={item.number}>
+          {experiences.map((item) => <Link className="experience-card" href={item.href} key={item.number}>
             <div className="card-image" style={{ backgroundImage: `url("${item.image}")` }}><span>{item.number}</span></div>
             <p className="eyebrow">{item.type}</p><h3>{item.title}</h3><p className="card-copy">{item.copy}</p>
-          </article>)}
+          </Link>)}
         </div>
       </section>
 

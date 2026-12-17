@@ -1,13 +1,9 @@
+import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
-
-const moments = [
-  ["01", "A slower morning", "Make room for a gentle start, a warm drink and a moment without a schedule.", "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85"],
-  ["02", "Out in the open", "Let fresh air and the surrounding landscape inspire a little exploration.", "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"],
-  ["03", "Evenings together", "Close the day with good conversation and the simple pleasure of being present.", "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"]
+const groups = [
+ {title:"On the water",intro:"Lake Muhazi is the setting for the lodge's water-based activities.",items:["Pontoon rides","Kayaking","Sailing","Jet-ski and other nautical sports","Swimming in the lake"]},
+ {title:"Move & play",intro:"Options for guests who like a little friendly competition or time outdoors.",items:["Swimming pool","Volleyball","Badminton","Hiking","Billiards","Foosball (baby-foot)","Pétanque","Frisbee"]},
+ {title:"Explore Rwanda",intro:"The lodge says it works with partners and private guides to arrange wider trips.",items:["Customisable safaris","Akagera National Park visits","Gorilla visits","Volcano hikes","Nyungwe Forest expeditions"]}
 ];
-
-export default function ExperiencesPage() {
-  return <InnerPage eyebrow="MAKE TIME FOR LIVING" title={<>Follow your<br/><em>own rhythm.</em></>} intro="A moodboard for meaningful moments, designed to help visitors imagine the feeling of a restorative escape.">
-    <section className="inner-content"><div className="listing-grid">{moments.map(([no,name,detail,image]) => <article className="listing-card" key={no}><div className="listing-photo" style={{backgroundImage:`url("${image}")`}}/><p className="eyebrow">{no} / THE MOMENT</p><h3>{name}</h3><p>{detail}</p></article>)}</div><p className="disclaimer">These are illustrative experience themes, not confirmed activities or bookable packages.</p></section>
-  </InnerPage>;
-}
+export default function ExperiencesPage(){return <InnerPage eyebrow="LAKE DAYS & RWANDA DISCOVERY" title={<>Make a day<br/><em>of the adventure.</em></>} intro="Slow down by the water, get active outdoors or ask the team about guided experiences across Rwanda.">
+<section className="inner-content"><div className="content-intro"><p className="eyebrow">CHOOSE YOUR PACE</p><h2>From easy afternoons<br/><em>to big adventures.</em></h2><p className="body-copy">These activities are listed on the lodge's published website. Specific activities, equipment, fees, age limits and weather conditions must be confirmed with the team.</p></div><div className="activity-groups">{groups.map((g,i)=><article className="activity-group" key={g.title}><div className="activity-index">0{i+1}</div><div><p className="eyebrow">EXPERIENCE / 0{i+1}</p><h3>{g.title}</h3><p>{g.intro}</p><div className="activity-chips">{g.items.map(item=><span key={item}>{item}</span>)}</div></div></article>)}</div><div className="advance-note"><p className="eyebrow">GOOD TO KNOW</p><h3>Some experiences need a little planning.</h3><p>The lodge advises booking certain activities in advance, especially safaris and nautical activities, so arrangements and availability can be checked ahead of your visit.</p><Link className="solid-link" href="/reserve">ADD AN ACTIVITY TO YOUR ENQUIRY ↗</Link></div></section></InnerPage>}

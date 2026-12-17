@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { HeroDepth } from "@/components/HeroDepth";
 
 const experiences = [
   { number: "01", title: "Stay a little longer", type: "THE ROOMS", href: "/rooms", image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=85", copy: "Spaces shaped for deep rest, slow mornings and the luxury of doing nothing." },
@@ -16,8 +17,10 @@ export default function Home() {
       <section className="hero">
         <div className="hero-image" />
         <div className="hero-shade" />
+        <HeroDepth />
         <div className="hero-content">
           <p className="eyebrow light">A PLACE TO PAUSE · RWANDA</p>
+          <span className="hero-kicker">THE ART OF ESCAPE — 2027 EDITION</span>
           <h1>Find your<br /><em>stillness.</em></h1>
           <p className="hero-copy">A slower kind of escape.<br />A little closer to what matters.</p>
           <Link className="round-link" href="/rooms" aria-label="Explore the rooms">↓</Link>

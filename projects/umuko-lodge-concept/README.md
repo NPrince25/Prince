@@ -1,23 +1,33 @@
 # Umuko Lodge — Independent Website Concept
 
-A premium hospitality website concept built with Next.js, React, TypeScript and Tailwind CSS.
+A motion-led hospitality website concept built with Next.js, React, TypeScript and Tailwind CSS.
 
-> **Independent, unofficial portfolio concept.** This is not affiliated with, endorsed by, or operated by Umuko Lodge. All room names, experiences, copy and dashboard metrics are illustrative. Placeholder Unsplash photography is not photography of the property.
+> **Independent, unofficial portfolio concept.** This is not affiliated with, endorsed by, or operated by Umuko Lodge. Published property information is referenced for accuracy, but all photography in this concept remains placeholder stock imagery until licensed or owner-supplied assets are approved.
 
 ## Routes
-- `/` — cinematic concept homepage
-- `/rooms` — illustrative accommodation concepts
-- `/dining` — dining editorial concept
-- `/experiences` — experience themes
+- `/` — short editorial homepage with an automatically advancing visual story
+- `/rooms` — published accommodation types and listed facilities
+- `/dining` — editorial overview of the restaurant and bar
+- `/experiences` — activities and services listed by the lodge
 - `/gallery` — temporary stock-image gallery
+- `/reserve` — reservation enquiry planner (front-end demo only; no booking is transmitted or stored)
+- `/faq` — visitor questions based on published lodge information
 - `/contact` — client-side enquiry interaction demo (does not send or store data)
 - `/admin` — static dashboard concept using mock data only; no login, database or operational capability
+
+## Property information source
+- Official website: https://umukolodge.com/
+- Accommodation, dining and activities: https://umukolodge.com/en/accueille.php
+- Reservation and contact: https://umukolodge.com/en/contact.php
+- FAQ: https://umukolodge.com/en/faq.php
+
+Details such as rates, availability, menu, exact activity charges, seasonal offerings and booking policies must be reconfirmed with the lodge before publication.
 
 ## Run locally
 ```bash
 npm install
 npm run dev
-```
+``
 Open http://localhost:3000.
 
 ## Quality checks
@@ -25,28 +35,22 @@ Open http://localhost:3000.
 npm run lint
 npm run typecheck
 npm run build
-```
+``
 
 ## Stack
-- Next.js 16 App Router
-- React 19 and TypeScript
+- Next.js App Router
+- React and TypeScript
 - Tailwind CSS 4
-- Responsive CSS with reduced-motion support
+- Responsive CSS, semantic forms and reduced-motion support
 
-## Preview deployment
-The recommended hosting path is Vercel:
-1. Connect the GitHub repository `NPrince25/Prince` to Vercel.
-2. Set the project root directory to `projects/umuko-lodge-concept`.
-3. Use the Next.js framework preset.
-4. Deploy the feature branch as a preview first; do not use production until the owner approves the site and assets.
-
-The current concept has no required environment variables because no external database, booking, email or authentication service is connected. Add secrets only through the hosting provider's environment-variable settings, never commit them to Git.
+## Preview
+Vercel project root: `projects/umuko-lodge-concept`. Deploy the feature branch as a preview only. No production domain or deployment is configured.
 
 ## Before any real launch
-1. Obtain written authorization from the business owner and confirm the correct brand identity.
-2. Replace all stock imagery with original or commercially licensed assets.
-3. Verify the property's real location, room types, amenities, services, prices and contact details.
-4. Connect booking, enquiry delivery, authentication, database and analytics only after the owner approves the data flows, providers and privacy requirements.
-5. Set production metadata, domain, legal notices and accessibility/performance checks.
+1. Obtain written authorization from the business owner and confirm brand use.
+2. Replace placeholder imagery with owner-provided or licensed photos and video.
+3. Verify property information, rates, booking rules and contact details with the lodge.
+4. Connect reservation delivery, database, payment, authentication and analytics only after the owner approves data flows and privacy requirements.
+5. Configure production metadata, domain, legal notices and final accessibility/performance checks.
 
-No live booking, payment, email, analytics, authentication, customer database or personal-data collection is implemented in this concept.
+No live booking, payment, email delivery, authentication, customer database or personal-data collection is implemented.

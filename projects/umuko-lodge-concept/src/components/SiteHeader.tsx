@@ -18,6 +18,7 @@ export function SiteHeader() {
 
   return (
     <>
+      <div className="site-scroll-progress" aria-hidden="true" />
       <div className="concept-note">INDEPENDENT DESIGN CONCEPT · NOT THE OFFICIAL LODGE WEBSITE</div>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Umuko Lodge concept home" onClick={() => setOpen(false)}>

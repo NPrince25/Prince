@@ -1,9 +1,5 @@
 import Link from "next/link";
 import { InnerPage } from "@/components/InnerPage";
-
-export default function DiningPage() {
-  return <InnerPage eyebrow="GATHER · TASTE · SHARE" title={<>Good food.<br/><em>Good company.</em></>} intro="A dining concept inspired by generous tables, seasonal thinking and the joy of sharing something delicious.">
-    <section className="split-story"><div className="story-photo dining-photo"/><div className="story-copy"><p className="eyebrow">THE TABLE IS YOURS</p><h2>Made for<br/><em>togetherness.</em></h2><p>Picture an unhurried meal, ingredients treated with care and a setting that lets conversation take the lead. This page is a creative direction only; no menu or restaurant service is being represented as confirmed.</p><Link className="text-link" href="/contact">START A CONVERSATION ↗</Link></div></section>
-    <section className="inner-content narrow"><p className="eyebrow">A THOUGHTFUL APPROACH</p><h2>Local inspiration.<br/><em>Memorable moments.</em></h2><p className="body-copy">The visual story celebrates food culture and hospitality without making claims about a real menu, opening hours, dietary options or available services.</p></section>
-  </InnerPage>;
-}
+export default function DiningPage(){return <InnerPage eyebrow="FROM THE MARKET TO THE TABLE" title={<>A taste of Rwanda.<br/><em>A table to share.</em></>} intro="The lodge describes a homemade menu shaped by local-market ingredients, its own organic produce, Western favourites and Rwandan specialities.">
+<section className="split-story"><div className="story-photo dining-photo"/><div className="story-copy"><p className="eyebrow">THE RESTAURANT & BAR</p><h2>Good food.<br/><em>Lake-side moments.</em></h2><p>Umuko Lodge says it sources ingredients from local markets, grows organic food and serves a varied menu that includes Western cuisine and local specialities. Its website also describes a bar with a broad drinks selection and cocktails.</p><Link className="text-link" href="/reserve">PLAN A MEAL OR STAY ↗</Link></div></section>
+<section className="inner-content narrow"><p className="eyebrow">MADE WITH LOCAL INSPIRATION</p><h2>Fresh ingredients.<br/><em>Generous hospitality.</em></h2><p className="body-copy">Menu items, dietary options, serving times, drink lists and prices are not displayed here as fixed facts. Please ask the lodge for the current menu and a quote for your group.</p><Link className="solid-link" href="/reserve">ENQUIRE ABOUT DINING ↗</Link></section></InnerPage>}

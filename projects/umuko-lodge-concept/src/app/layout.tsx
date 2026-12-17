@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Umuko Lodge — A quieter kind of escape",
   description: "An independent website concept celebrating slow stays, thoughtful hospitality and the beauty of Rwanda.",
-  metadataBase: new URL("https://example.com"),
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Umuko Lodge — A quieter kind of escape",
     description: "Find your stillness. Discover a slower side of Rwanda.",
